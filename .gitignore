@@ -8,3 +8,7 @@ dist/
 cypress/screenshots/
 cypress/videos/
 cypress/downloads/
+
+# Test reports
+results/
+coverage/

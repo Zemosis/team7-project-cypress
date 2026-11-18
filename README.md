@@ -54,6 +54,8 @@ npm test
 | `npm run cy:open` | Open the interactive Cypress app (time travel, live reload) |
 | `npm run cy:run` | Run all specs headlessly (the app must already be running) |
 | `npm test` | Start the app, run all specs, stop the app |
+| `npm run test:report` | Same, plus a JUnit XML report per spec in `results/` |
+| `npm run test:coverage` | Same, plus a code coverage report in `coverage/index.html` |
 
 ---
 
@@ -119,8 +121,11 @@ team7-project-cypress/
     │   ├── setup.cy.js
     │   ├── basic-login.cy.js
     │   └── advanced.cy.js
+    ├── fixtures/               test data
+    │   ├── invalid-logins.json
+    │   └── users.json
     └── support/
-        ├── commands.js         add custom commands here
+        ├── commands.js         custom commands, e.g. cy.login()
         └── e2e.js              loaded before every spec
 ```
 
@@ -136,7 +141,7 @@ folder, or without the `.cy.js` ending, is ignored.
 |---|---|
 | `setup.cy.js` | Smoke tests: the app loads and the login form renders. If these fail, the problem is the setup, not the app. |
 | `basic-login.cy.js` | A successful login with three assertions (loading message, welcome message, no error), then a data-driven loop over several bad logins. Includes one test that **fails on purpose** (`DEMO: fails on purpose`) so you can read a failure. |
-| `advanced.cy.js` | Controlling time with `cy.clock()` and `cy.tick()`: the login button stays disabled for exactly 600 ms, then the welcome message appears. |
+| `advanced.cy.js` | Negative tests generated from a fixture file (one test per bad input), `cy.fixture()`, the custom `cy.login()` command, controlling time with `cy.clock()` / `cy.tick()`, and edge cases (upper-case email, a very long email, show/hide password, a phone-sized screen). |
 
 ### Anatomy of a test
 
@@ -177,12 +182,36 @@ skills in automated testing:
 1. **The test is wrong.** It asserts on text the page never shows. Cypress
    prints expected vs. actual. The demo test in `basic-login.cy.js` is this
    kind.
-2. **The app is wrong.** Change something in `src/auth.js`, such as removing a
-   `.trim()` call or flipping a comparison, and a test that used to pass starts
-   failing.
+2. **The app is wrong.** In `src/auth.js`, change `!password.trim()` to
+   `!password` and rerun. `rejects whitespace-only password` in
+   `advanced.cy.js` now fails: the app says "Invalid email or password."
+   instead of "Email and password are required."
 
 A selector that matches nothing times out after 4 seconds. That usually means
 the test is out of date with the page, not that the app is broken.
+
+---
+
+## Reports
+
+**JUnit XML** (`npm run test:report`) writes one file per spec to `results/`.
+CI systems such as GitHub Actions and Jenkins read this format to show which
+tests passed or failed.
+
+**Code coverage** (`npm run test:coverage`) shows which lines of `src/auth.js`
+and `src/LoginPage.jsx` the tests actually ran. Open `coverage/index.html` to
+see covered lines in green and missed lines in red. Cypress doesn't measure
+coverage by itself: `vite-plugin-istanbul` instruments the app, and
+`cypress.config.js` collects the counts and writes the report.
+
+To see what a single spec misses, run just that spec with coverage:
+
+```bash
+npx start-server-and-test dev:coverage http://localhost:5173 "cypress run --spec cypress/e2e/setup.cy.js"
+```
+
+High coverage means the tests ran those lines, not that the lines are
+correct. A test without good assertions can still reach 100%.
 
 ### Restoring the working version
 

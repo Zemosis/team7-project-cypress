@@ -1,0 +1,56 @@
+[
+  {
+    "name": "both fields empty",
+    "email": "",
+    "password": "",
+    "error": "Email and password are required."
+  },
+  {
+    "name": "empty email",
+    "email": "",
+    "password": "cypress123",
+    "error": "Email and password are required."
+  },
+  {
+    "name": "empty password",
+    "email": "student@gmu.edu",
+    "password": "",
+    "error": "Email and password are required."
+  },
+  {
+    "name": "whitespace-only password",
+    "email": "student@gmu.edu",
+    "password": "   ",
+    "error": "Email and password are required."
+  },
+  {
+    "name": "email without @",
+    "email": "student.gmu.edu",
+    "password": "cypress123",
+    "error": "Please enter a valid email address."
+  },
+  {
+    "name": "unknown account",
+    "email": "nobody@gmu.edu",
+    "password": "cypress123",
+    "error": "Invalid email or password."
+  },
+  {
+    "name": "wrong password",
+    "email": "student@gmu.edu",
+    "password": "wrongpass",
+    "error": "Invalid email or password."
+  },
+  {
+    "name": "password in the wrong case",
+    "email": "student@gmu.edu",
+    "password": "CYPRESS123",
+    "error": "Invalid email or password."
+  },
+  {
+    "name": "another user's password",
+    "email": "team7@gmu.edu",
+    "password": "cypress123",
+    "error": "Invalid email or password."
+  }
+]

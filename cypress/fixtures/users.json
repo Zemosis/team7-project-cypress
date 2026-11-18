@@ -1,0 +1,4 @@
+[
+  { "email": "student@gmu.edu", "password": "cypress123", "name": "Student" },
+  { "email": "team7@gmu.edu", "password": "swe437", "name": "Team 7" }
+]
