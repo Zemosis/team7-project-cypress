@@ -17,7 +17,7 @@ what the page says back.
 
 | Requirement | Version | Check with |
 |---|---|---|
-| Node.js | 20.19+ or 22.12+ | `node -v` |
+| Node.js | 22.12+, 24 or 26 (LTS recommended; odd versions like 25 are unsupported) | `node -v` |
 | npm | comes with Node | `npm -v` |
 | Git | any recent version | `git --version` |
 
